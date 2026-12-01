@@ -42,6 +42,45 @@ func makeTone(url: URL, seconds: Double, sampleRate: Double, channels: AVAudioCh
     try file.write(from: buffer)
 }
 
+/// 2.5 s, 30 fps, 640×360 H.264 clip: a moving white square on a color sweep, with a red
+/// marker in the top-left corner to check orientation. Shorter than the song, so it must loop.
+func makeVideo(url: URL) async throws {
+    try? FileManager.default.removeItem(at: url)
+    let w = 640, h = 360, fps: Int32 = 30, frames = 75
+    let writer = try AVAssetWriter(outputURL: url, fileType: .mov)
+    let input = AVAssetWriterInput(mediaType: .video, outputSettings: [
+        AVVideoCodecKey: AVVideoCodecType.h264, AVVideoWidthKey: w, AVVideoHeightKey: h,
+    ])
+    let adaptor = AVAssetWriterInputPixelBufferAdaptor(assetWriterInput: input, sourcePixelBufferAttributes: [
+        kCVPixelBufferPixelFormatTypeKey as String: kCVPixelFormatType_32BGRA,
+        kCVPixelBufferWidthKey as String: w, kCVPixelBufferHeightKey as String: h,
+    ])
+    writer.add(input)
+    writer.startWriting()
+    writer.startSession(atSourceTime: .zero)
+    for i in 0..<frames {
+        while !input.isReadyForMoreMediaData { try await Task.sleep(nanoseconds: 1_000_000) }
+        var pb: CVPixelBuffer?
+        CVPixelBufferPoolCreatePixelBuffer(nil, adaptor.pixelBufferPool!, &pb)
+        let buffer = pb!
+        CVPixelBufferLockBaseAddress(buffer, [])
+        let ctx = FrameRenderer.makeContext(width: w, height: h, data: CVPixelBufferGetBaseAddress(buffer),
+                                            bytesPerRow: CVPixelBufferGetBytesPerRow(buffer))!
+        let f = Double(i) / Double(frames)
+        ctx.setFillColor(CGColor(srgbRed: 0.1 + 0.6 * f, green: 0.2, blue: 0.8 - 0.6 * f, alpha: 1))
+        ctx.fill(CGRect(x: 0, y: 0, width: w, height: h))
+        ctx.setFillColor(CGColor(srgbRed: 1, green: 1, blue: 1, alpha: 1))
+        ctx.fill(CGRect(x: 40 + f * Double(w - 200), y: 110, width: 120, height: 120))
+        ctx.setFillColor(CGColor(srgbRed: 1, green: 0, blue: 0, alpha: 1))
+        ctx.fill(CGRect(x: 0, y: h - 60, width: 60, height: 60))
+        CVPixelBufferUnlockBaseAddress(buffer, [])
+        adaptor.append(buffer, withPresentationTime: CMTime(value: CMTimeValue(i), timescale: fps))
+    }
+    input.markAsFinished()
+    await writer.finishWriting()
+    guard writer.status == .completed else { throw writer.error ?? ReelError.renderFailed }
+}
+
 func makeImage(url: URL) throws {
     let w = 1200, h = 1500
     let ctx = CGContext(data: nil, width: w, height: h, bitsPerComponent: 8, bytesPerRow: 0,
@@ -166,6 +205,61 @@ for (audioURL, label) in [(toneURL, "WAV 44.1k stereo"), (flacURL, "FLAC 48k mon
     try await VideoExporter.export(job) { _ in }
     print(String(format: "exported in %.2f s", Date().timeIntervalSince(start)))
     try await verify(out, expectedDuration: waveform.duration, label: label)
+}
+
+// Image background: blurred, dimmed cover behind the image.
+do {
+    var style = ReelStyle()
+    style.backgroundFill = .cover
+    let waveform = try WaveformAnalyzer.analyze(url: toneURL)
+    let renderer = try FrameRenderer(image: image, bars: waveform.bars, style: style)
+    print("\n[image background]")
+    if let still = renderer.makeImage(time: 5) {
+        savePNG(still, to: work.appendingPathComponent("render-t5-imagebg.png"))
+        check(true, "renders a frame with an image background")
+    } else {
+        check(false, "renders a frame with an image background")
+    }
+    let out = work.appendingPathComponent("imagebg_reel.mp4")
+    let job = ExportJob(audioURL: toneURL, image: image, waveform: waveform, style: style, destination: out)
+    try await VideoExporter.export(job) { _ in }
+    try await verify(out, expectedDuration: waveform.duration, label: "image background")
+}
+
+// Video cover and video background (a 2.5 s clip looping under a 10 s song).
+do {
+    let videoURL = work.appendingPathComponent("test-clip.mov")
+    try await makeVideo(url: videoURL)
+    let info = try await MediaLoader.loadVideoInfo(url: videoURL)
+    print("\n[video] test-clip.mov: \(Int(info.size.width))×\(Int(info.size.height)), \(info.duration) s")
+    check(info.size == CGSize(width: 640, height: 360), "video size read")
+
+    let reader = try await VideoFrameReader.open(info)
+    let a = reader.frame(at: 0.5), b = reader.frame(at: 3.0)       // 3.0 s loops to 0.5 s
+    check(a != nil && b != nil, "video frames decode, including after looping")
+
+    let waveform = try WaveformAnalyzer.analyze(url: toneURL)
+    let cases: [(String, Visual, Visual?, BackgroundFill)] = [
+        ("video cover, cover fill", .video(info), nil, .cover),
+        ("image cover, video file fill", .image(image), .video(info), .file),
+    ]
+    for (i, (label, cover, file, fill)) in cases.enumerated() {
+        var style = ReelStyle()
+        style.backgroundFill = fill
+        let renderer = try FrameRenderer(cover: try await FrameSource.open(cover),
+                                         backgroundFile: try await file.asyncMap { try await FrameSource.open($0) },
+                                         bars: waveform.bars, style: style)
+        if let still = renderer.makeImage(time: 5) {
+            savePNG(still, to: work.appendingPathComponent("render-t5-video\(i).png"))
+        }
+        let out = work.appendingPathComponent("video\(i)_reel.mp4")
+        let job = ExportJob(audioURL: toneURL, cover: cover, backgroundFile: file, waveform: waveform,
+                            style: style, destination: out)
+        let start = Date()
+        try await VideoExporter.export(job) { _ in }
+        print(String(format: "exported in %.2f s", Date().timeIntervalSince(start)))
+        try await verify(out, expectedDuration: waveform.duration, label: label)
+    }
 }
 
 // Cancellation: start an export, cancel it, make sure no output is left behind.

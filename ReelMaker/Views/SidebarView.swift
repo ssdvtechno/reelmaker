@@ -10,11 +10,7 @@ struct SidebarView: View {
                 filesSection
                 imageSection
                 waveformSection
-                Section("Background") {
-                    ColorPicker("Color",
-                                selection: StyleSettings.color(settings.$backgroundHex, fallback: ReelStyle.defaults.background),
-                                supportsOpacity: false)
-                }
+                backgroundSection
                 Section {
                     Button("Restore default settings") { settings.restoreDefaults() }
                         .buttonStyle(.link)
@@ -31,14 +27,22 @@ struct SidebarView: View {
     // MARK: Sections
 
     private var filesSection: some View {
-        Section("Files") {
-            fileRow(title: "Image",
-                    detail: model.isLoadingImage ? "Loading…" : model.imageURL?.lastPathComponent,
-                    action: model.chooseImage)
+        Section {
+            fileRow(title: "Cover",
+                    detail: model.isLoadingCover ? "Loading…" : model.cover.map(Self.describe),
+                    action: model.chooseCover)
             fileRow(title: "Song",
                     detail: model.isAnalyzing ? "Analyzing…"
                         : model.audioURL.map { "\($0.lastPathComponent) · \(ScrubberView.format(model.duration))" },
                     action: model.chooseAudio)
+        } header: {
+            Text("Files")
+        } footer: {
+            if model.cover?.isVideo == true || model.backgroundMedia?.isVideo == true {
+                Text("Videos loop for the length of the song and play without their own sound.")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
         }
     }
 
@@ -59,7 +63,7 @@ struct SidebarView: View {
     }
 
     private var imageSection: some View {
-        Section("Image") {
+        Section("Cover") {
             LabeledContent("Scale") {
                 HStack {
                     Slider(value: settings.$imageScale, in: ReelStyle.imageScaleRange)
@@ -69,7 +73,7 @@ struct SidebarView: View {
                 }
             }
             HStack {
-                Text("Drag the image in the preview to move it.")
+                Text("Drag the cover in the preview to move it.")
                     .font(.caption)
                     .foregroundStyle(.secondary)
                 Spacer()
@@ -80,12 +84,8 @@ struct SidebarView: View {
 
     private var waveformSection: some View {
         Section("Waveform") {
-            ColorPicker("Played",
-                        selection: StyleSettings.color(settings.$playedHex, fallback: ReelStyle.defaults.played),
-                        supportsOpacity: true)
-            ColorPicker("Unplayed",
-                        selection: StyleSettings.color(settings.$unplayedHex, fallback: ReelStyle.defaults.unplayed),
-                        supportsOpacity: true)
+            colorRow("Played", hex: settings.$playedHex, fallback: ReelStyle.defaults.played, opacity: true)
+            colorRow("Unplayed", hex: settings.$unplayedHex, fallback: ReelStyle.defaults.unplayed, opacity: true)
             LabeledContent("Position") {
                 HStack {
                     Slider(value: rounded(settings.$waveCenterY, to: 1), in: ReelStyle.waveCenterRange)
@@ -103,6 +103,84 @@ struct SidebarView: View {
                 }
             }
             Toggle("Playhead", isOn: settings.$showPlayhead)
+        }
+    }
+
+    private var backgroundSection: some View {
+        Section("Background") {
+            Picker("Fill", selection: settings.$backgroundFill) {
+                Text("Color").tag(BackgroundFill.color)
+                Text("Cover").tag(BackgroundFill.cover)
+                Text("File").tag(BackgroundFill.file)
+            }
+            .pickerStyle(.segmented)
+            if settings.backgroundFill == .file {
+                HStack {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("Image or video")
+                        Text(model.isLoadingBackground ? "Loading…"
+                             : model.backgroundMedia.map(Self.describe) ?? "None — choose a file")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                            .lineLimit(1)
+                            .truncationMode(.middle)
+                    }
+                    Spacer()
+                    Button("Choose…") { model.chooseBackground() }
+                        .disabled(model.isExporting)
+                }
+            }
+            colorRow(settings.backgroundFill == .color ? "Color" : "Dim color",
+                     hex: settings.$backgroundHex, fallback: ReelStyle.defaults.background, opacity: false)
+            if settings.backgroundFill != .color {
+                slider("Scale", value: settings.$backgroundScale, in: ReelStyle.backgroundScaleRange,
+                       label: "\(Int((settings.backgroundScale * 100).rounded()))%")
+                slider("Blur", value: rounded(settings.$backgroundBlur, to: 1), in: ReelStyle.backgroundBlurRange,
+                       label: "\(Int(settings.backgroundBlur))")
+                slider("Dim", value: settings.$backgroundDim, in: ReelStyle.backgroundDimRange,
+                       label: "\(Int((settings.backgroundDim * 100).rounded()))%")
+                if settings.backgroundFill == .cover && model.cover == nil {
+                    Text("Fills the frame with the cover. Choose a cover to see it.")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+            }
+        }
+    }
+
+    /// "name.mov · video 0:12.0" or "name.jpg".
+    static func describe(_ visual: LoadedVisual) -> String {
+        guard let video = visual.video else { return visual.url.lastPathComponent }
+        return "\(visual.url.lastPathComponent) · video \(ScrubberView.format(video.duration))"
+    }
+
+    private func slider(_ title: String, value: Binding<Double>, in range: ClosedRange<Double>,
+                        label: String) -> some View {
+        LabeledContent(title) {
+            HStack {
+                Slider(value: value, in: range)
+                Text(verbatim: label)
+                    .monospacedDigit()
+                    .frame(width: 40, alignment: .trailing)
+            }
+        }
+    }
+
+    /// Color well plus an eyedropper that picks a color from anywhere on screen, such as the cover image.
+    private func colorRow(_ title: String, hex: Binding<String>, fallback: RGBA, opacity: Bool) -> some View {
+        LabeledContent(title) {
+            HStack(spacing: 8) {
+                Button {
+                    StyleSettings.sampleColor(into: hex, fallback: fallback)
+                } label: {
+                    Image(systemName: "eyedropper")
+                }
+                .buttonStyle(.borderless)
+                .accessibilityLabel("Pick \(title) color from screen")
+                .help("Pick a color from the screen. Click a spot on the image in the preview.")
+                ColorPicker(title, selection: StyleSettings.color(hex, fallback: fallback), supportsOpacity: opacity)
+                    .labelsHidden()
+            }
         }
     }
 

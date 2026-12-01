@@ -15,6 +15,10 @@ struct StyleSettings: DynamicProperty {
     @AppStorage("style.waveCenterY") var waveCenterY = d.waveCenterY
     @AppStorage("style.waveHeight") var waveHeight = d.waveHeight
     @AppStorage("style.showPlayhead") var showPlayhead = d.showPlayhead
+    @AppStorage("style.backgroundFill") var backgroundFill = d.backgroundFill
+    @AppStorage("style.backgroundScale") var backgroundScale = d.backgroundScale
+    @AppStorage("style.backgroundBlur") var backgroundBlur = d.backgroundBlur
+    @AppStorage("style.backgroundDim") var backgroundDim = d.backgroundDim
 
     var style: ReelStyle {
         ReelStyle(background: RGBA(hex: backgroundHex) ?? Self.d.background,
@@ -25,7 +29,11 @@ struct StyleSettings: DynamicProperty {
                   imageOffsetY: imageOffsetY,
                   waveCenterY: waveCenterY.clamped(to: ReelStyle.waveCenterRange),
                   waveHeight: waveHeight.clamped(to: ReelStyle.waveHeightRange),
-                  showPlayhead: showPlayhead)
+                  showPlayhead: showPlayhead,
+                  backgroundFill: backgroundFill,
+                  backgroundScale: backgroundScale.clamped(to: ReelStyle.backgroundScaleRange),
+                  backgroundBlur: backgroundBlur.clamped(to: ReelStyle.backgroundBlurRange),
+                  backgroundDim: backgroundDim.clamped(to: ReelStyle.backgroundDimRange))
     }
 
     func resetPosition() {
@@ -44,7 +52,27 @@ struct StyleSettings: DynamicProperty {
         waveCenterY = d.waveCenterY
         waveHeight = d.waveHeight
         showPlayhead = d.showPlayhead
+        backgroundFill = d.backgroundFill
+        backgroundScale = d.backgroundScale
+        backgroundBlur = d.backgroundBlur
+        backgroundDim = d.backgroundDim
     }
+
+    /// Lets the user click anywhere on screen (e.g. the cover image in the preview) to pick a color.
+    /// Keeps the current opacity, so a see-through "Unplayed" color stays see-through.
+    static func sampleColor(into hex: Binding<String>, fallback: RGBA) {
+        let sampler = NSColorSampler()
+        activeSampler = sampler
+        sampler.show { picked in
+            activeSampler = nil
+            guard let ns = picked?.usingColorSpace(.sRGB) else { return }
+            let alpha = (RGBA(hex: hex.wrappedValue) ?? fallback).a
+            hex.wrappedValue = RGBA(r: Double(ns.redComponent), g: Double(ns.greenComponent),
+                                    b: Double(ns.blueComponent), a: alpha).hex
+        }
+    }
+
+    private nonisolated(unsafe) static var activeSampler: NSColorSampler?
 
     /// Bridges a stored hex string to a ColorPicker.
     static func color(_ hex: Binding<String>, fallback: RGBA) -> Binding<Color> {

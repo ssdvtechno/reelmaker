@@ -11,14 +11,18 @@
 		049BC0BF0EE658A0BEC1FC55 /* FrameRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = EA7FBAF1CE6CC2502DE268AF /* FrameRenderer.swift */; };
 		070CBD2E87ED3F9BEB1D0478 /* SidebarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01FB6B3C2C43D26E4505E279 /* SidebarView.swift */; };
 		19D4C42E558417A9F3D1DD49 /* StyleSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5FAC8C35BA56B093C8BAC80 /* StyleSettings.swift */; };
+		1F28AB7D3342E029E0B56161 /* BackgroundRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = ACD6D1F4AB7FAF2A33AA7E98 /* BackgroundRenderer.swift */; };
 		1F35D0E4B78205EA06D408A6 /* ReelMakerApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24325128844958A250FC7FE0 /* ReelMakerApp.swift */; };
 		57300510F635680B075372D5 /* WaveformAnalyzer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C95A016254AB69059CD26FE /* WaveformAnalyzer.swift */; };
+		58A27C39C673253AE301F99B /* VideoFrameReader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 537BFB40C3F4558B5A0B1C31 /* VideoFrameReader.swift */; };
 		5DD1E64EF99244621A831C02 /* MediaLoader.swift in Sources */ = {isa = PBXBuildFile; fileRef = EF930EA1389B35138485F708 /* MediaLoader.swift */; };
 		71A2A12E8A5D4DA98CC2E010 /* ReelModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = D313A13E85B78E40C8EB5167 /* ReelModel.swift */; };
 		77518C8FD4192AAB091C45C9 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B3BAD3EC60E36DAD074F4070 /* Assets.xcassets */; };
 		79BE57B53C62A569648E947B /* WaveformDrawer.swift in Sources */ = {isa = PBXBuildFile; fileRef = ECBC69D8DD627F999506452D /* WaveformDrawer.swift */; };
 		867AA128E347E78D2B9FD533 /* ReelModel+Playback.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0845E0DEAF00FC225AF10FCA /* ReelModel+Playback.swift */; };
+		A16DB3CE347F691F7BD37050 /* Visual.swift in Sources */ = {isa = PBXBuildFile; fileRef = 70A50A576166E52352D7830E /* Visual.swift */; };
 		B344F01E3D2D1C118FDF35D6 /* PreviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E2A6F20624BBD9DD4BDCFFF4 /* PreviewView.swift */; };
+		DA0E6C2F0C7361542CDC5B32 /* VideoPreviewPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4A9CAB2EEA6F37C2C660056 /* VideoPreviewPlayer.swift */; };
 		EB4E73EDB45FF23B3F5F4C26 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 86EC6AEA8F8763C234D9097D /* ContentView.swift */; };
 		F75792E8AAD489BA5CC47B71 /* ReelStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50EBB9EC3BD3C6A3BB85CCD3 /* ReelStyle.swift */; };
 		FF247CA51531A0677A57A96A /* AudioSampleSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2D09D4F2487CCD40EC9369F6 /* AudioSampleSource.swift */; };
@@ -32,10 +36,14 @@
 		2D09D4F2487CCD40EC9369F6 /* AudioSampleSource.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioSampleSource.swift; sourceTree = "<group>"; };
 		357D62D34C82A6ED4F5951D7 /* VideoExporter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VideoExporter.swift; sourceTree = "<group>"; };
 		50EBB9EC3BD3C6A3BB85CCD3 /* ReelStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReelStyle.swift; sourceTree = "<group>"; };
+		537BFB40C3F4558B5A0B1C31 /* VideoFrameReader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VideoFrameReader.swift; sourceTree = "<group>"; };
+		70A50A576166E52352D7830E /* Visual.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Visual.swift; sourceTree = "<group>"; };
 		82A93B2AE3F2502D2CE67B07 /* ReelMaker.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ReelMaker.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		86EC6AEA8F8763C234D9097D /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		ACD6D1F4AB7FAF2A33AA7E98 /* BackgroundRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BackgroundRenderer.swift; sourceTree = "<group>"; };
 		B3BAD3EC60E36DAD074F4070 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		D313A13E85B78E40C8EB5167 /* ReelModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReelModel.swift; sourceTree = "<group>"; };
+		D4A9CAB2EEA6F37C2C660056 /* VideoPreviewPlayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VideoPreviewPlayer.swift; sourceTree = "<group>"; };
 		E2A6F20624BBD9DD4BDCFFF4 /* PreviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreviewView.swift; sourceTree = "<group>"; };
 		E5FAC8C35BA56B093C8BAC80 /* StyleSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StyleSettings.swift; sourceTree = "<group>"; };
 		EA7FBAF1CE6CC2502DE268AF /* FrameRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FrameRenderer.swift; sourceTree = "<group>"; };
@@ -55,7 +63,9 @@
 		5127768B323D4FA27B862238 /* Rendering */ = {
 			isa = PBXGroup;
 			children = (
+				ACD6D1F4AB7FAF2A33AA7E98 /* BackgroundRenderer.swift */,
 				EA7FBAF1CE6CC2502DE268AF /* FrameRenderer.swift */,
+				537BFB40C3F4558B5A0B1C31 /* VideoFrameReader.swift */,
 				ECBC69D8DD627F999506452D /* WaveformDrawer.swift */,
 			);
 			path = Rendering;
@@ -75,6 +85,7 @@
 				24325128844958A250FC7FE0 /* ReelMakerApp.swift */,
 				D313A13E85B78E40C8EB5167 /* ReelModel.swift */,
 				0845E0DEAF00FC225AF10FCA /* ReelModel+Playback.swift */,
+				D4A9CAB2EEA6F37C2C660056 /* VideoPreviewPlayer.swift */,
 			);
 			path = App;
 			sourceTree = "<group>";
@@ -98,6 +109,7 @@
 			children = (
 				EF930EA1389B35138485F708 /* MediaLoader.swift */,
 				50EBB9EC3BD3C6A3BB85CCD3 /* ReelStyle.swift */,
+				70A50A576166E52352D7830E /* Visual.swift */,
 			);
 			path = Model;
 			sourceTree = "<group>";
@@ -202,6 +214,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				FF247CA51531A0677A57A96A /* AudioSampleSource.swift in Sources */,
+				1F28AB7D3342E029E0B56161 /* BackgroundRenderer.swift in Sources */,
 				EB4E73EDB45FF23B3F5F4C26 /* ContentView.swift in Sources */,
 				049BC0BF0EE658A0BEC1FC55 /* FrameRenderer.swift in Sources */,
 				5DD1E64EF99244621A831C02 /* MediaLoader.swift in Sources */,
@@ -213,6 +226,9 @@
 				070CBD2E87ED3F9BEB1D0478 /* SidebarView.swift in Sources */,
 				19D4C42E558417A9F3D1DD49 /* StyleSettings.swift in Sources */,
 				0068118A11F26172650D9CC0 /* VideoExporter.swift in Sources */,
+				58A27C39C673253AE301F99B /* VideoFrameReader.swift in Sources */,
+				DA0E6C2F0C7361542CDC5B32 /* VideoPreviewPlayer.swift in Sources */,
+				A16DB3CE347F691F7BD37050 /* Visual.swift in Sources */,
 				57300510F635680B075372D5 /* WaveformAnalyzer.swift in Sources */,
 				79BE57B53C62A569648E947B /* WaveformDrawer.swift in Sources */,
 			);
@@ -291,7 +307,7 @@
 				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 3;
 				DEVELOPMENT_TEAM = "";
 				ENABLE_APP_SANDBOX = NO;
 				ENABLE_HARDENED_RUNTIME = NO;
@@ -304,7 +320,7 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MARKETING_VERSION = 1.1.0;
+				MARKETING_VERSION = 1.2.0;
 				PRODUCT_BUNDLE_IDENTIFIER = local.reelmaker.app;
 				PRODUCT_NAME = "Reel Maker";
 				SDKROOT = macosx;
@@ -318,7 +334,7 @@
 				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 3;
 				DEVELOPMENT_TEAM = "";
 				ENABLE_APP_SANDBOX = NO;
 				ENABLE_HARDENED_RUNTIME = NO;
@@ -331,7 +347,7 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MARKETING_VERSION = 1.1.0;
+				MARKETING_VERSION = 1.2.0;
 				PRODUCT_BUNDLE_IDENTIFIER = local.reelmaker.app;
 				PRODUCT_NAME = "Reel Maker";
 				SDKROOT = macosx;

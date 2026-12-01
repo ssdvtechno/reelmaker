@@ -4,10 +4,26 @@ import VideoToolbox
 
 struct ExportJob {
     let audioURL: URL
-    let image: CGImage
+    let cover: Visual
+    /// Used when the style's background fill is `.file`.
+    var backgroundFile: Visual?
     let waveform: WaveformData
     let style: ReelStyle
     let destination: URL
+
+    init(audioURL: URL, cover: Visual, backgroundFile: Visual? = nil, waveform: WaveformData,
+         style: ReelStyle, destination: URL) {
+        self.audioURL = audioURL
+        self.cover = cover
+        self.backgroundFile = backgroundFile
+        self.waveform = waveform
+        self.style = style
+        self.destination = destination
+    }
+
+    init(audioURL: URL, image: CGImage, waveform: WaveformData, style: ReelStyle, destination: URL) {
+        self.init(audioURL: audioURL, cover: .image(image), waveform: waveform, style: style, destination: destination)
+    }
 }
 
 /// Writes the reel with one AVAssetWriter: H.264 1080×1920 @ 30 fps + AAC 320 kbps 44.1 kHz.
@@ -76,7 +92,12 @@ enum VideoExporter {
 
     private static func write(_ job: ExportJob, to url: URL, flag: CancelFlag,
                               progress: @escaping @Sendable (Double) -> Void) async throws {
-        let renderer = try FrameRenderer(image: job.image, bars: job.waveform.bars, style: job.style)
+        let cover = try await FrameSource.open(job.cover)
+        let backgroundFile: FrameSource? = job.style.backgroundFill == .file
+            ? try await job.backgroundFile.asyncMap { try await FrameSource.open($0) }
+            : nil
+        let renderer = try FrameRenderer(cover: cover, backgroundFile: backgroundFile,
+                                         bars: job.waveform.bars, style: job.style)
         let audio = try AudioSampleSource(url: job.audioURL, sampleRate: audioSampleRate)
 
         let writer: AVAssetWriter
@@ -167,7 +188,9 @@ enum VideoExporter {
                     CVBufferSetAttachment(buffer, kCVImageBufferTransferFunctionKey, kCVImageBufferTransferFunction_ITU_R_709_2, .shouldPropagate)
                     CVBufferSetAttachment(buffer, kCVImageBufferYCbCrMatrixKey, kCVImageBufferYCbCrMatrix_ITU_R_709_2, .shouldPropagate)
 
-                    renderer.render(time: Double(frame) / Double(fps), into: buffer)
+                    autoreleasepool {
+                        _ = renderer.render(time: Double(frame) / Double(fps), into: buffer)
+                    }
                     let time = CMTime(value: CMTimeValue(frame), timescale: fps)
                     guard adaptor.append(buffer, withPresentationTime: time) else {
                         finish(writer.error ?? ReelError.exportFailed("The video encoder stopped."))
@@ -222,6 +245,13 @@ enum VideoExporter {
                 }
             }
         }
+    }
+}
+
+extension Optional {
+    func asyncMap<T>(_ transform: (Wrapped) async throws -> T) async rethrows -> T? {
+        guard let self else { return nil }
+        return try await transform(self)
     }
 }
 

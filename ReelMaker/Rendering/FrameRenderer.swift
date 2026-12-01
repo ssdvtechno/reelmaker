@@ -4,7 +4,8 @@ import Foundation
 
 /// Fast frame compositor for export.
 ///
-/// - The background + image are rendered once into a BGRA bitmap and memcpy'd into each frame.
+/// - The background + cover are rendered once into a BGRA bitmap and memcpy'd into each frame.
+///   When either is a video, only the still parts are pre-rendered; the moving parts are drawn per frame.
 /// - The waveform is pre-rendered as two long bar strips (played / unplayed colors), split into
 ///   tiles that are drawn lazily and dropped once the playhead has passed them (keeps memory low
 ///   for long songs). Each frame draws the visible slice of the played strip left of the
@@ -26,18 +27,39 @@ final class FrameRenderer {
     private let width = ReelCanvas.width
     private let height = ReelCanvas.height
 
-    init(image: CGImage?, bars: [Float], style: ReelStyle) throws {
+    private let cover: FrameSource?
+    private let backgroundSource: FrameSource?
+    /// The background changes every frame (a video fill).
+    private let backgroundIsDynamic: Bool
+    /// The cover must be redrawn every frame (it's a video, or it sits on a video background).
+    private let coverIsDynamic: Bool
+
+    convenience init(image: CGImage?, bars: [Float], style: ReelStyle) throws {
+        try self.init(cover: image.map { .still($0) }, backgroundFile: nil, bars: bars, style: style)
+    }
+
+    /// `backgroundFile` is used when the style's fill is `.file`; `.cover` fills with the cover itself.
+    init(cover: FrameSource?, backgroundFile: FrameSource?, bars: [Float], style: ReelStyle) throws {
         self.style = style
         self.bars = bars
+        self.cover = cover
+        switch style.backgroundFill {
+        case .color: backgroundSource = nil
+        case .cover: backgroundSource = cover
+        case .file: backgroundSource = backgroundFile
+        }
+        backgroundIsDynamic = backgroundSource?.isVideo == true
+        coverIsDynamic = cover?.isVideo == true || (backgroundIsDynamic && cover != nil)
+
         guard let base = Self.makeContext(width: ReelCanvas.width, height: ReelCanvas.height) else {
             throw ReelError.renderFailed
         }
         base.setFillColor(style.background.cgColor)
         base.fill(ReelCanvas.rect)
-        if let image {
-            base.interpolationQuality = .high
-            let rect = style.imageRect(imageSize: CGSize(width: image.width, height: image.height))
-            base.draw(image, in: ReelCanvas.toCG(rect))
+        if !backgroundIsDynamic,
+           let background = BackgroundRenderer.makeImage(image: backgroundSource?.image(at: 0), style: style,
+                                                         width: ReelCanvas.width, height: ReelCanvas.height) {
+            base.draw(background, in: ReelCanvas.rect)
         }
         self.base = base
 
@@ -45,6 +67,31 @@ final class FrameRenderer {
         stripHeight = h + (h % 2)                    // even, so the strip centers on a whole pixel
         stripWidth = bars.count * Int(WaveformDrawer.pitch)
         tileCount = (stripWidth + Self.tileWidth - 1) / Self.tileWidth
+
+        if !coverIsDynamic, let cover, let image = cover.image(at: 0) {
+            drawCover(image, size: cover.size, in: base)
+        }
+    }
+
+    private func drawCover(_ image: CGImage, size: CGSize, in ctx: CGContext) {
+        ctx.interpolationQuality = .high
+        ctx.draw(image, in: ReelCanvas.toCG(style.imageRect(imageSize: size)))
+    }
+
+    /// Draws the parts that change from frame to frame: a video background and/or the cover.
+    private func drawMoving(in ctx: CGContext, time: Double) {
+        if backgroundIsDynamic, let frame = backgroundSource?.image(at: time) {
+            // A blurred background loses nothing at half size, and renders 4× faster.
+            let k = style.backgroundBlur >= 8 ? 2 : 1
+            if let background = BackgroundRenderer.makeImage(image: frame, style: style,
+                                                             width: width / k, height: height / k) {
+                ctx.interpolationQuality = .medium
+                ctx.draw(background, in: ReelCanvas.rect)
+            }
+        }
+        if coverIsDynamic, let cover, let image = cover.image(at: time) {
+            drawCover(image, size: cover.size, in: ctx)
+        }
     }
 
     static func makeContext(width: Int, height: Int, data: UnsafeMutableRawPointer? = nil,
@@ -71,6 +118,7 @@ final class FrameRenderer {
         guard let ctx = Self.makeContext(width: width, height: height, data: dst, bytesPerRow: dstRow) else {
             return false
         }
+        drawMoving(in: ctx, time: time)
         drawOverlay(in: ctx, time: time)
         return true
     }
@@ -81,6 +129,7 @@ final class FrameRenderer {
             return nil
         }
         memcpy(dst, src, base.bytesPerRow * height)
+        drawMoving(in: ctx, time: time)
         drawOverlay(in: ctx, time: time)
         return ctx.makeImage()
     }

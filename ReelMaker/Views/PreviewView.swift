@@ -11,13 +11,14 @@ struct PreviewView: View {
         let style = settings.style
         GeometryReader { geo in
             let scale = geo.size.width / CGFloat(ReelCanvas.width)
+            let _ = model.videoFrameTick         // redraw when a preview video has a new frame
             Canvas { ctx, size in
                 draw(in: &ctx, size: size, style: style)
             }
             .contentShape(Rectangle())
             .gesture(dragGesture(scale: scale))
             .overlay {
-                if model.image == nil || model.waveform == nil {
+                if model.cover == nil || model.waveform == nil {
                     placeholder
                 }
             }
@@ -25,17 +26,17 @@ struct PreviewView: View {
         .aspectRatio(CGFloat(ReelCanvas.width) / CGFloat(ReelCanvas.height), contentMode: .fit)
         .clipped()
         .shadow(color: .black.opacity(0.25), radius: 8, y: 2)
-        .help("Drag to move the image")
+        .help("Drag to move the cover")
     }
 
     private var placeholder: some View {
         VStack(spacing: 8) {
-            if model.isAnalyzing || model.isLoadingImage {
+            if model.isAnalyzing || model.isLoadingCover {
                 ProgressView().controlSize(.small)
             }
-            Text(model.image == nil && model.waveform == nil
-                 ? "Drop an image and a song here"
-                 : model.image == nil ? "Drop an image here" : "Drop a song here")
+            Text(model.cover == nil && model.waveform == nil
+                 ? "Drop an image or video and a song here"
+                 : model.cover == nil ? "Drop an image or video here" : "Drop a song here")
         }
         .font(.callout)
         .foregroundStyle(.white.opacity(0.7))
@@ -47,7 +48,7 @@ struct PreviewView: View {
     private func dragGesture(scale: CGFloat) -> some Gesture {
         DragGesture(minimumDistance: 1)
             .onChanged { value in
-                guard model.image != nil, scale > 0 else { return }
+                guard model.cover != nil, scale > 0 else { return }
                 let start = dragStart ?? CGPoint(x: settings.imageOffsetX, y: settings.imageOffsetY)
                 if dragStart == nil { dragStart = start }
                 settings.imageOffsetX = (start.x + value.translation.width / scale).rounded()
@@ -60,10 +61,13 @@ struct PreviewView: View {
         let s = size.width / CGFloat(ReelCanvas.width)
         ctx.scaleBy(x: s, y: s)
         ctx.fill(Path(ReelCanvas.rect), with: .color(style.background.color))
+        if let background = model.previewBackground(style: style) {
+            ctx.draw(Image(decorative: background, scale: 1), in: ReelCanvas.rect)
+        }
 
-        if let preview = model.previewImage {
-            let rect = style.imageRect(imageSize: model.imageSize)
-            ctx.draw(Image(decorative: preview, scale: 1), in: rect)
+        if let cover = model.cover, let frame = cover.previewFrame {
+            let rect = style.imageRect(imageSize: cover.size)
+            ctx.draw(Image(decorative: frame, scale: 1), in: rect)
         }
 
         if let waveform = model.waveform {

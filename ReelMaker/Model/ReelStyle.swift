@@ -51,6 +51,10 @@ struct RGBA: Equatable, Sendable {
     var cgColor: CGColor { CGColor(srgbRed: r, green: g, blue: b, alpha: a) }
 }
 
+enum BackgroundFill: String, CaseIterable, Sendable {
+    case color, cover, file
+}
+
 /// Everything the user can adjust. Shared by the preview and the exporter.
 struct ReelStyle: Equatable, Sendable {
     var background = RGBA(r: 0, g: 0, b: 0)
@@ -64,9 +68,21 @@ struct ReelStyle: Equatable, Sendable {
     var waveCenterY: Double = 1520
     var waveHeight: Double = 240
     var showPlayhead = true
+    /// What fills the frame behind the cover: a flat color, the cover itself, or a separate image/video file.
+    /// Image and video fills are scaled to fill, blurred and dimmed.
+    var backgroundFill: BackgroundFill = .color
+    /// 1 = just fills the 9:16 frame; larger zooms in. Kept centered.
+    var backgroundScale: Double = 1.2
+    /// Gaussian blur radius in canvas pixels.
+    var backgroundBlur: Double = 40
+    /// Opacity of a background-color overlay on the image, 0 ... 0.9.
+    var backgroundDim: Double = 0.35
 
     static let defaults = ReelStyle()
 
+    static let backgroundScaleRange = 1.0...3.0
+    static let backgroundBlurRange = 0.0...100.0
+    static let backgroundDimRange = 0.0...0.9
     static let imageScaleRange = 0.5...1.5
     static let waveCenterRange = 100.0...1820.0
     static let waveHeightRange = 40.0...480.0
