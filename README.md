@@ -13,7 +13,7 @@
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue"></a>
 </p>
 <p align="center">
-  <img src="docs/app.png" width="820" alt="Reel Maker window with a live 9:16 preview on the left and controls on the right">
+  <img src="docs/app.png" width="820" alt="Reel Maker window: a looping synthwave video as the cover, the same video blurred as the background, and the controls on the right">
 </p>
 
 ## Features
@@ -31,9 +31,11 @@
 
 ## What the video looks like
 
-| Exported reel (animated) | A single frame |
+| Exported reel with a video cover (animated) | A single frame |
 | --- | --- |
-| <img src="docs/reel.gif" width="270" alt="Animated preview of an exported reel with the waveform scrolling under the cover art"> | <img src="docs/frame.png" width="270" alt="One frame of an exported reel"> |
+| <img src="docs/reel.gif" width="270" alt="Animated preview of an exported reel: a looping video cover over its own blurred copy, with the waveform scrolling underneath"> | <img src="docs/frame.png" width="270" alt="One frame of an exported reel"> |
+
+This reel uses a 4-second looping video as the cover and the same video, scaled up, blurred and dimmed, as the background. The played color was picked from the sun with the eyedropper.
 
 Played bars are left of the white playhead and unplayed bars are right of it. The bar under the playhead is the sound you're hearing at that moment.
 
@@ -89,6 +91,8 @@ Tools/test-export.sh
 
 The test generates a 10 s test tone (WAV 44.1 kHz stereo and FLAC 48 kHz mono), a test image and a 2.5 s test video, then exports reels with image and video covers and backgrounds. It checks that each video is 1080×1920 at 30 fps with the right number of frames, uses H.264 and AAC 320 kbps 44.1 kHz stereo, and is exactly as long as the audio. It also checks that cancelling works and that a bad file gives a clear error.
 
+`Tools/make-docs.sh` regenerates the README demo: it draws the cover video, synthesizes the song, exports the reel and writes `docs/reel.gif` and `docs/frame.png`.
+
 The Xcode project is generated from `project.yml` with [XcodeGen](https://github.com/yonaskolb/XcodeGen) (`xcodegen generate`). The app icon is drawn in code by `swift Tools/make-icon.swift`.
 
 ### Project layout
@@ -102,7 +106,7 @@ ReelMaker/
 │                   # BackgroundRenderer (fill/blur/dim), VideoFrameReader (looping video frames)
 ├── Export/         # VideoExporter (AVAssetWriter), AudioSampleSource (any format → 44.1 kHz)
 └── Views/          # ContentView, PreviewView + scrubber, SidebarView, StyleSettings (@AppStorage)
-Tools/              # export test, icon generator
+Tools/              # export test, icon generator, README demo generator
 ```
 
 ### How the export stays fast
