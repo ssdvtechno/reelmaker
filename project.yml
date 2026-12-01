@@ -1,0 +1,36 @@
+name: ReelMaker
+options:
+  bundleIdPrefix: local.reelmaker
+  deploymentTarget:
+    macOS: "14.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MACOSX_DEPLOYMENT_TARGET: "14.0"
+targets:
+  ReelMaker:
+    type: application
+    platform: macOS
+    sources:
+      - path: ReelMaker
+        excludes:
+          - Info.plist
+    settings:
+      base:
+        PRODUCT_NAME: Reel Maker
+        PRODUCT_BUNDLE_IDENTIFIER: local.reelmaker.app
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_FILE: ReelMaker/Info.plist
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        INFOPLIST_KEY_NSHumanReadableCopyright: "© 2026 ssdvtechno"
+        INFOPLIST_KEY_CFBundleDisplayName: Reel Maker
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.video
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        CODE_SIGN_STYLE: Automatic
+        CODE_SIGN_IDENTITY: "-"
+        DEVELOPMENT_TEAM: ""
+        ENABLE_HARDENED_RUNTIME: NO
+        ENABLE_APP_SANDBOX: NO
+        COMBINE_HIDPI_IMAGES: YES

@@ -1,0 +1,417 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0068118A11F26172650D9CC0 /* VideoExporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 357D62D34C82A6ED4F5951D7 /* VideoExporter.swift */; };
+		049BC0BF0EE658A0BEC1FC55 /* FrameRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = EA7FBAF1CE6CC2502DE268AF /* FrameRenderer.swift */; };
+		070CBD2E87ED3F9BEB1D0478 /* SidebarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01FB6B3C2C43D26E4505E279 /* SidebarView.swift */; };
+		19D4C42E558417A9F3D1DD49 /* StyleSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5FAC8C35BA56B093C8BAC80 /* StyleSettings.swift */; };
+		1F35D0E4B78205EA06D408A6 /* ReelMakerApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24325128844958A250FC7FE0 /* ReelMakerApp.swift */; };
+		57300510F635680B075372D5 /* WaveformAnalyzer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C95A016254AB69059CD26FE /* WaveformAnalyzer.swift */; };
+		5DD1E64EF99244621A831C02 /* MediaLoader.swift in Sources */ = {isa = PBXBuildFile; fileRef = EF930EA1389B35138485F708 /* MediaLoader.swift */; };
+		71A2A12E8A5D4DA98CC2E010 /* ReelModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = D313A13E85B78E40C8EB5167 /* ReelModel.swift */; };
+		77518C8FD4192AAB091C45C9 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B3BAD3EC60E36DAD074F4070 /* Assets.xcassets */; };
+		79BE57B53C62A569648E947B /* WaveformDrawer.swift in Sources */ = {isa = PBXBuildFile; fileRef = ECBC69D8DD627F999506452D /* WaveformDrawer.swift */; };
+		B344F01E3D2D1C118FDF35D6 /* PreviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E2A6F20624BBD9DD4BDCFFF4 /* PreviewView.swift */; };
+		EB4E73EDB45FF23B3F5F4C26 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 86EC6AEA8F8763C234D9097D /* ContentView.swift */; };
+		F75792E8AAD489BA5CC47B71 /* ReelStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50EBB9EC3BD3C6A3BB85CCD3 /* ReelStyle.swift */; };
+		FF247CA51531A0677A57A96A /* AudioSampleSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2D09D4F2487CCD40EC9369F6 /* AudioSampleSource.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		01FB6B3C2C43D26E4505E279 /* SidebarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SidebarView.swift; sourceTree = "<group>"; };
+		0C95A016254AB69059CD26FE /* WaveformAnalyzer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WaveformAnalyzer.swift; sourceTree = "<group>"; };
+		24325128844958A250FC7FE0 /* ReelMakerApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReelMakerApp.swift; sourceTree = "<group>"; };
+		2D09D4F2487CCD40EC9369F6 /* AudioSampleSource.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioSampleSource.swift; sourceTree = "<group>"; };
+		357D62D34C82A6ED4F5951D7 /* VideoExporter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VideoExporter.swift; sourceTree = "<group>"; };
+		50EBB9EC3BD3C6A3BB85CCD3 /* ReelStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReelStyle.swift; sourceTree = "<group>"; };
+		82A93B2AE3F2502D2CE67B07 /* ReelMaker.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ReelMaker.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		86EC6AEA8F8763C234D9097D /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		B3BAD3EC60E36DAD074F4070 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		D313A13E85B78E40C8EB5167 /* ReelModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReelModel.swift; sourceTree = "<group>"; };
+		E2A6F20624BBD9DD4BDCFFF4 /* PreviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreviewView.swift; sourceTree = "<group>"; };
+		E5FAC8C35BA56B093C8BAC80 /* StyleSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StyleSettings.swift; sourceTree = "<group>"; };
+		EA7FBAF1CE6CC2502DE268AF /* FrameRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FrameRenderer.swift; sourceTree = "<group>"; };
+		ECBC69D8DD627F999506452D /* WaveformDrawer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WaveformDrawer.swift; sourceTree = "<group>"; };
+		EF930EA1389B35138485F708 /* MediaLoader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MediaLoader.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		217A4244C754FEA2235CD915 = {
+			isa = PBXGroup;
+			children = (
+				9DFD9111E31769178255A146 /* ReelMaker */,
+				E564257A064D760A23304E5E /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		5127768B323D4FA27B862238 /* Rendering */ = {
+			isa = PBXGroup;
+			children = (
+				EA7FBAF1CE6CC2502DE268AF /* FrameRenderer.swift */,
+				ECBC69D8DD627F999506452D /* WaveformDrawer.swift */,
+			);
+			path = Rendering;
+			sourceTree = "<group>";
+		};
+		7E202D2780DAB2D6B8C20C8F /* Waveform */ = {
+			isa = PBXGroup;
+			children = (
+				0C95A016254AB69059CD26FE /* WaveformAnalyzer.swift */,
+			);
+			path = Waveform;
+			sourceTree = "<group>";
+		};
+		9007B89D65D849BE854FB572 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				24325128844958A250FC7FE0 /* ReelMakerApp.swift */,
+				D313A13E85B78E40C8EB5167 /* ReelModel.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		9DFD9111E31769178255A146 /* ReelMaker */ = {
+			isa = PBXGroup;
+			children = (
+				B3BAD3EC60E36DAD074F4070 /* Assets.xcassets */,
+				9007B89D65D849BE854FB572 /* App */,
+				E3C12F2CE01AE2DC32E19002 /* Export */,
+				C5CF2A7063F00D918E8373AE /* Model */,
+				5127768B323D4FA27B862238 /* Rendering */,
+				D61B6029254D7EC545E5ED96 /* Views */,
+				7E202D2780DAB2D6B8C20C8F /* Waveform */,
+			);
+			path = ReelMaker;
+			sourceTree = "<group>";
+		};
+		C5CF2A7063F00D918E8373AE /* Model */ = {
+			isa = PBXGroup;
+			children = (
+				EF930EA1389B35138485F708 /* MediaLoader.swift */,
+				50EBB9EC3BD3C6A3BB85CCD3 /* ReelStyle.swift */,
+			);
+			path = Model;
+			sourceTree = "<group>";
+		};
+		D61B6029254D7EC545E5ED96 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				86EC6AEA8F8763C234D9097D /* ContentView.swift */,
+				E2A6F20624BBD9DD4BDCFFF4 /* PreviewView.swift */,
+				01FB6B3C2C43D26E4505E279 /* SidebarView.swift */,
+				E5FAC8C35BA56B093C8BAC80 /* StyleSettings.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		E3C12F2CE01AE2DC32E19002 /* Export */ = {
+			isa = PBXGroup;
+			children = (
+				2D09D4F2487CCD40EC9369F6 /* AudioSampleSource.swift */,
+				357D62D34C82A6ED4F5951D7 /* VideoExporter.swift */,
+			);
+			path = Export;
+			sourceTree = "<group>";
+		};
+		E564257A064D760A23304E5E /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				82A93B2AE3F2502D2CE67B07 /* ReelMaker.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		EA8D7E7F251507721D3FFCBE /* ReelMaker */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 9E94F6A9B80A6E43703056DD /* Build configuration list for PBXNativeTarget "ReelMaker" */;
+			buildPhases = (
+				44C0394BB5BBA0356EAF1FE6 /* Sources */,
+				021893EE33CCD5D1E6EFE823 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = ReelMaker;
+			packageProductDependencies = (
+			);
+			productName = ReelMaker;
+			productReference = 82A93B2AE3F2502D2CE67B07 /* ReelMaker.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		C189727DC6B11DEDEDA94740 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					EA8D7E7F251507721D3FFCBE = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 77F927975896086EA55F3BA1 /* Build configuration list for PBXProject "ReelMaker" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 217A4244C754FEA2235CD915;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = E564257A064D760A23304E5E /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				EA8D7E7F251507721D3FFCBE /* ReelMaker */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		021893EE33CCD5D1E6EFE823 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				77518C8FD4192AAB091C45C9 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		44C0394BB5BBA0356EAF1FE6 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				FF247CA51531A0677A57A96A /* AudioSampleSource.swift in Sources */,
+				EB4E73EDB45FF23B3F5F4C26 /* ContentView.swift in Sources */,
+				049BC0BF0EE658A0BEC1FC55 /* FrameRenderer.swift in Sources */,
+				5DD1E64EF99244621A831C02 /* MediaLoader.swift in Sources */,
+				B344F01E3D2D1C118FDF35D6 /* PreviewView.swift in Sources */,
+				1F35D0E4B78205EA06D408A6 /* ReelMakerApp.swift in Sources */,
+				71A2A12E8A5D4DA98CC2E010 /* ReelModel.swift in Sources */,
+				F75792E8AAD489BA5CC47B71 /* ReelStyle.swift in Sources */,
+				070CBD2E87ED3F9BEB1D0478 /* SidebarView.swift in Sources */,
+				19D4C42E558417A9F3D1DD49 /* StyleSettings.swift in Sources */,
+				0068118A11F26172650D9CC0 /* VideoExporter.swift in Sources */,
+				57300510F635680B075372D5 /* WaveformAnalyzer.swift in Sources */,
+				79BE57B53C62A569648E947B /* WaveformDrawer.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		33CA23BC58A2F22443F2F97C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		411C5E543DB282E7465CB06F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_APP_SANDBOX = NO;
+				ENABLE_HARDENED_RUNTIME = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = ReelMaker/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Reel Maker";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.video";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "© 2026 ssdvtechno";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = local.reelmaker.app;
+				PRODUCT_NAME = "Reel Maker";
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		5824795C3B15E4EF68F1DC80 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_APP_SANDBOX = NO;
+				ENABLE_HARDENED_RUNTIME = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = ReelMaker/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Reel Maker";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.video";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "© 2026 ssdvtechno";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = local.reelmaker.app;
+				PRODUCT_NAME = "Reel Maker";
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		B27BF1AAF509111F1E1DF7ED /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		77F927975896086EA55F3BA1 /* Build configuration list for PBXProject "ReelMaker" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				33CA23BC58A2F22443F2F97C /* Debug */,
+				B27BF1AAF509111F1E1DF7ED /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		9E94F6A9B80A6E43703056DD /* Build configuration list for PBXNativeTarget "ReelMaker" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				411C5E543DB282E7465CB06F /* Debug */,
+				5824795C3B15E4EF68F1DC80 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = C189727DC6B11DEDEDA94740 /* Project object */;
+}
