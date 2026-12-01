@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.1.0 — 2026-12-01
 
 - Play button (Space) under the preview plays the song from the playhead, with the waveform scrolling along. Scrubbing while playing jumps the song too.
 
