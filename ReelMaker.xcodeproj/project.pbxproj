@@ -17,6 +17,7 @@
 		71A2A12E8A5D4DA98CC2E010 /* ReelModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = D313A13E85B78E40C8EB5167 /* ReelModel.swift */; };
 		77518C8FD4192AAB091C45C9 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B3BAD3EC60E36DAD074F4070 /* Assets.xcassets */; };
 		79BE57B53C62A569648E947B /* WaveformDrawer.swift in Sources */ = {isa = PBXBuildFile; fileRef = ECBC69D8DD627F999506452D /* WaveformDrawer.swift */; };
+		867AA128E347E78D2B9FD533 /* ReelModel+Playback.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0845E0DEAF00FC225AF10FCA /* ReelModel+Playback.swift */; };
 		B344F01E3D2D1C118FDF35D6 /* PreviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E2A6F20624BBD9DD4BDCFFF4 /* PreviewView.swift */; };
 		EB4E73EDB45FF23B3F5F4C26 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 86EC6AEA8F8763C234D9097D /* ContentView.swift */; };
 		F75792E8AAD489BA5CC47B71 /* ReelStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50EBB9EC3BD3C6A3BB85CCD3 /* ReelStyle.swift */; };
@@ -25,6 +26,7 @@
 
 /* Begin PBXFileReference section */
 		01FB6B3C2C43D26E4505E279 /* SidebarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SidebarView.swift; sourceTree = "<group>"; };
+		0845E0DEAF00FC225AF10FCA /* ReelModel+Playback.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ReelModel+Playback.swift"; sourceTree = "<group>"; };
 		0C95A016254AB69059CD26FE /* WaveformAnalyzer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WaveformAnalyzer.swift; sourceTree = "<group>"; };
 		24325128844958A250FC7FE0 /* ReelMakerApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReelMakerApp.swift; sourceTree = "<group>"; };
 		2D09D4F2487CCD40EC9369F6 /* AudioSampleSource.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioSampleSource.swift; sourceTree = "<group>"; };
@@ -72,6 +74,7 @@
 			children = (
 				24325128844958A250FC7FE0 /* ReelMakerApp.swift */,
 				D313A13E85B78E40C8EB5167 /* ReelModel.swift */,
+				0845E0DEAF00FC225AF10FCA /* ReelModel+Playback.swift */,
 			);
 			path = App;
 			sourceTree = "<group>";
@@ -204,6 +207,7 @@
 				5DD1E64EF99244621A831C02 /* MediaLoader.swift in Sources */,
 				B344F01E3D2D1C118FDF35D6 /* PreviewView.swift in Sources */,
 				1F35D0E4B78205EA06D408A6 /* ReelMakerApp.swift in Sources */,
+				867AA128E347E78D2B9FD533 /* ReelModel+Playback.swift in Sources */,
 				71A2A12E8A5D4DA98CC2E010 /* ReelModel.swift in Sources */,
 				F75792E8AAD489BA5CC47B71 /* ReelStyle.swift in Sources */,
 				070CBD2E87ED3F9BEB1D0478 /* SidebarView.swift in Sources */,

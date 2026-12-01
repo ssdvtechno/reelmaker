@@ -1,4 +1,5 @@
 import AppKit
+import AVFoundation
 import SwiftUI
 import UniformTypeIdentifiers
 
@@ -21,6 +22,11 @@ final class ReelModel: ObservableObject {
     private var exportID = UUID()
     private var audioLoadID = UUID()
     private var imageLoadID = UUID()
+
+    // Song preview playback (see ReelModel+Playback.swift).
+    @Published var isPlaying = false
+    var player: AVAudioPlayer?
+    var playbackTimer: Timer?
 
     var isExporting: Bool { exportProgress != nil }
     var duration: Double { waveform?.duration ?? 0 }
@@ -88,6 +94,8 @@ final class ReelModel: ObservableObject {
                     try WaveformAnalyzer.analyze(url: url)
                 }.value
                 guard audioLoadID == id else { return }
+                stopPlayback()
+                player = nil
                 waveform = data
                 audioURL = url
                 currentTime = min(data.duration * 0.25, 30)   // show a full waveform right away

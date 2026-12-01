@@ -21,7 +21,7 @@
 - **Drag, drop, export.** Drop an image (JPG, PNG, HEIC) and a song (WAV, AIFF, MP3, M4A, FLAC) on the window, or use **Choose…**. You can also open files on the Dock icon or with **Open With → Reel Maker**.
 - **Made for Reels, Stories and TikTok.** 1080×1920 (9:16), 30 fps, H.264 video at about 12 Mbps and AAC audio at 320 kbps / 44.1 kHz. The video is exactly as long as the song.
 - **Waveform that hits.** 4 px bars at 25 per second, scrolling right to left at 150 px/s past a fixed playhead. Loudness is measured per bar (RMS → dB), normalized to the loudest part of the song, and curved so kicks and drops stand out.
-- **Live preview.** Scrub to any point in the song and see exactly what the video will show there. The preview and the export use the same drawing code.
+- **Live preview with playback.** Press **▶** (or Space) to hear the song while the waveform scrolls, or scrub to any point and see exactly what the video will show there. The preview and the export use the same drawing code.
 - **Adjust the look.** Drag the image to move it and scale it from 50 to 150%. Pick colors for played and unplayed bars and for the background, and set the waveform's position and height. You can also turn the playhead line on or off.
 - **Remembers your style.** Colors, position, scale and waveform settings are kept for next time.
 - **Fast and native.** Only Apple frameworks (SwiftUI, AVFoundation, Core Graphics, Accelerate) and the Mac's hardware video encoder. A 3-minute song exports in well under a minute. No ffmpeg and no third-party code.
@@ -55,7 +55,7 @@ xattr -dr com.apple.quarantine "/Applications/Reel Maker.app"
 
 1. Drop a cover image and a song on the window.
 2. Drag the image in the preview to position it, and use **Scale** to resize it.
-3. Pick colors, then set the waveform's **Position** and **Height**. Drag the timeline under the preview to check the look at different points in the song.
+3. Pick colors, then set the waveform's **Position** and **Height**. Press **▶** (Space) to play the song in the preview, or drag the timeline to check the look at different points in the song.
 4. Click **Export…** (⌘E) and choose where to save. The file name defaults to `<song name>_reel.mp4`.
 5. When it's done, click **Show in Finder** and AirDrop the video to your phone or upload it.
 

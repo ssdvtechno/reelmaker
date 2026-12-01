@@ -95,10 +95,20 @@ struct ScrubberView: View {
 
     var body: some View {
         HStack(spacing: 10) {
+            Button(action: model.togglePlayback) {
+                Image(systemName: model.isPlaying ? "pause.fill" : "play.fill")
+                    .font(.system(size: 15))
+                    .frame(width: 18, height: 18)
+            }
+            .buttonStyle(.borderless)
+            .keyboardShortcut(.space, modifiers: [])
+            .help(model.isPlaying ? "Pause (Space)" : "Play song from here (Space)")
+
             Text(Self.format(model.currentTime))
                 .monospacedDigit()
                 .frame(width: 56, alignment: .trailing)
-            Slider(value: $model.currentTime, in: 0...max(model.duration, 0.01))
+            Slider(value: Binding(get: { model.currentTime }, set: { model.seek(to: $0) }),
+                   in: 0...max(model.duration, 0.01))
             Text(Self.format(model.duration))
                 .monospacedDigit()
                 .frame(width: 56, alignment: .leading)
